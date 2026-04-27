@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>222JEN | ABOUT</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="about.css"> 
+</head>
+<body>
+
+    <div id="page-transition"></div>
+
+    <aside>
+        <div>
+            <div class="logo-container">
+                <img src="logo png.png" alt="222JEN" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="shop.html" class="nav-link">Collection</a></li>
+                    <li><a href="ABOUT.HTML" class="nav-link active">ABOUT US</a></li>
+                    <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                    <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+                 
+                </ul>
+            </nav>
+        </div>
+        <div class="aside-footer">
+           INSTAGRAM: @222JEN<br>
+            ID NO: 20235108<br><br><BR>
+            @222JEN <span>/<span> 2026<br>
+            MANDAPAT, JENNELLE DUANE K.
+        </div>
+    </aside>
+
+    <main>
+        <div class="hero-title-wrap">
+            <div class="hero-title">ABOUT US</div>
+            <div class="hero-title outline">ABOUT US</div>
+        </div>
+
+        <section class="gallery">
+            <div class="subject-container">
+                <div class="image-frame">
+                    <div class="subject-image-box">
+                        <img src="ABOUT PIC.jpg" alt="THE SUBJECT">
+                        <div style="position: absolute; bottom: 20px; right: 20px; font-size: 9px; color: #fff; background: #000; padding: 5px 12px; border: 1px solid var(--border); letter-spacing: 2px;">
+                            THE 222JEN
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-info">
+                    <span class="subject-tag">LOYALTY OVER LABELS</span>
+                    <h2 class="subject-heading">ABOUT<br>222JEN</h2>
+                    
+                    <div class="subject-body">
+                        In this game, timing is everything. <strong>222</strong> is the frequency of alignment. Knowing you’re in the right spot at the precise moment the universe shifts. 
+                        <br><br>
+                        It’s the ultimate garments for the hustle. a sign that the chaos is settling and the come up is inevitable.
+                    </div>
+
+                    <div class="subject-stats">
+                        <div class="stat-item">
+                            <span>LOCATION DATA</span>
+                            <p>BAGUIO CITY / 2600</p>
+                        </div>
+                        <div class="stat-item">
+                            <span>OPERATIONAL PHASE</span>
+                            <p>DEPLOYMENT 4.0</p>
+                        </div>
+                        <div class="stat-item">
+                            <span>OBJECTIVE</span>
+                            <p>STREET CULTURE</p>
+                        </div>
+                        <div class="stat-item">
+                            <span>DEVELOPER</span>
+                            <p>JENNELLE MANDAPAT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const overlay = document.getElementById('page-transition');
+
+        // Handles the Intro Animation only
+        window.addEventListener('load', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.pointerEvents = 'none';
+                // Optional: remove it from DOM to be cleaner
+                // overlay.remove(); 
+            }, 800);
+
+            gsap.from(".image-frame", { duration: 1.5, opacity: 0, x: -40, ease: "power4.out" });
+            gsap.from(".subject-info", { duration: 1.5, opacity: 0, x: 40, ease: "power4.out", delay: 0.2 });
+        });
+
+        // Outro transition logic has been removed. 
+        // Links will now function as standard HTML links for an instant exit.
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 40;
+            const y = (window.innerHeight / 2 - e.pageY) / 40;
+            
+            gsap.to(".hero-title-wrap", {
+                x: x,
+                y: y,
+                duration: 2.5,
+                ease: "power2.out"
+            });
+
+            gsap.to(".subject-image-box img", {
+                x: -x / 2,
+                y: -y / 2,
+                duration: 3,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

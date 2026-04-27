@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>222JEN CLOTHING</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index style.css">
+    <style>
+        :root { 
+            --bg: #080808; 
+            --text: #ffffff; 
+            --perf-color: rgba(255, 255, 255, 0.15);
+            /* Synchronized Logo Size Variable */
+            --logo-size: 22vw;
+            --logo-max-width: 340px;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            margin: 0;
+            overflow: hidden; 
+            cursor: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- ENHANCED PRELOADER --- */
+        #intro-loader {
+            position: fixed; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 9999;
+            background: transparent;
+        }
+
+        .loader-panel {
+            position: absolute; width: 25%; height: 100%; background: #000; top: 0;
+        }
+
+        .intro-logo {
+            width: var(--logo-size); 
+            max-width: var(--logo-max-width);
+            z-index: 10000; 
+            opacity: 0;
+            filter: blur(15px) brightness(3);
+            transform-origin: center center;
+        }
+
+        /* --- THE BACKGROUND ENGINE --- */
+        .hero-bg-wrapper { 
+            position: fixed; inset: 0; overflow: hidden; z-index: 5; 
+            background: #000; 
+        }
+
+        .bg-mesh {
+            position: absolute; inset: -100px;
+            background-image: radial-gradient(var(--perf-color) 1.2px, transparent 1.2px);
+            background-size: 8px 8px; opacity: 0.4; z-index: 2;
+        }
+
+        .bg-text-giant {
+            position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 42vw; font-weight: 900; color: rgba(255, 255, 255, 0.04);
+            letter-spacing: -0.05em; line-height: 0.7; white-space: nowrap;
+            z-index: 1; pointer-events: none; user-select: none;
+        }
+
+        .hero-img-layer {
+            position: absolute; inset: -15%;
+            background-image: url('BACKG.jpg'); background-size: cover; background-position: center;
+            filter: grayscale(1) brightness(0.2) contrast(1.4);
+            mix-blend-mode: screen; opacity: 0; z-index: 3;
+        }
+
+        .bg-vignette {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.9) 100%);
+            z-index: 4;
+        }
+
+        /* --- OVERLAYS --- */
+        .noise-canvas {
+            position: fixed; inset: 0; z-index: 10; pointer-events: none;
+            opacity: 0.12; mix-blend-mode: overlay;
+        }
+
+        #cursor {
+            width: 6px; height: 6px; background: #fff; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            mix-blend-mode: difference; 
+        }
+
+        .main-cta {
+            background: transparent; color: #fff; padding: 20px 90px; font-size: 11px; 
+            letter-spacing: 1.8em; font-weight: 900; border: 1px solid rgba(255,255,255,0.2); 
+            text-indent: 1.8em; text-transform: uppercase;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; z-index: 100;
+        }
+
+        .main-cta:hover { background: #fff; color: #000; border-color: #fff; letter-spacing: 2.1em; text-indent: 2.1em; }
+        
+        .editorial-logo { 
+            width: var(--logo-size); 
+            max-width: var(--logo-max-width); 
+            z-index: 100; 
+            position: relative; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-loader">
+        <div class="loader-panel" style="left: 0;"></div>
+        <div class="loader-panel" style="left: 25%;"></div>
+        <div class="loader-panel" style="left: 50%;"></div>
+        <div class="loader-panel" style="left: 75%;"></div>
+        <img src="logo png.png" alt="LOADING" class="intro-logo">
+    </div>
+
+    <canvas class="noise-canvas" id="noise"></canvas>
+    <div id="cursor"></div>
+
+    <main class="h-screen flex items-center justify-center relative">
+        <div class="hero-bg-wrapper">
+            <div class="bg-text-giant" id="parallax-text">COLLECTION</div>
+            <div class="bg-mesh" id="parallax-mesh"></div>
+            <div class="hero-img-layer" id="hero-img"></div>
+            <div class="bg-vignette"></div>
+        </div>
+        
+        <div class="z-20 text-center flex flex-col items-center">
+            <div id="magnet-wrap" class="relative mb-20 opacity-0 scale-75 blur-md">
+                <img src="logo png.png" alt="222JEN" class="editorial-logo">
+            </div>
+            <div id="btn-reveal" class="opacity-0 translate-y-24">
+                <a href="shop.html" style="text-decoration: none;">
+                    <button class="main-cta" id="main-btn">Enter Shop</button>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        const heroImg = document.getElementById('hero-img');
+        const magnetWrap = document.getElementById('magnet-wrap');
+        const mainBtn = document.getElementById('main-btn');
+        const parallaxText = document.getElementById('parallax-text');
+        const parallaxMesh = document.getElementById('parallax-mesh');
+
+        // Film Grain Engine
+        const canvas = document.getElementById('noise');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+        function noise() {
+            const idata = ctx.createImageData(canvas.width, canvas.height);
+            const buffer32 = new Uint32Array(idata.data.buffer);
+            for (let i = 0; i < buffer32.length; i++) if (Math.random() < 0.1) buffer32[i] = 0x15000000;
+            ctx.putImageData(idata, 0, 0);
+            setTimeout(() => requestAnimationFrame(noise), 50);
+        }
+        noise();
+
+        // --- ENHANCED SEQUENTIAL TRANSITION ---
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
+
+            // 1. Initial Logo Reveal
+            tl.to(".intro-logo", { opacity: 1, filter: "blur(0px) brightness(1)", scale: 1, duration: 1.2 })
+              // 2. Logo "Shatter" and Panels Split (Staggered)
+              .to(".intro-logo", { scale: 1.4, opacity: 0, filter: "blur(20px)", duration: 1, ease: "power4.in" }, "+=0.2")
+              .to(".loader-panel", { 
+                  yPercent: -100, 
+                  stagger: { each: 0.1, from: "center" }, 
+                  duration: 1.4 
+              }, "-=0.6")
+              // 3. Hero Elements Cinematic Entrance
+              .to(heroImg, { 
+                  opacity: 0.6, 
+                  scale: 1.15, 
+                  duration: 2.5,
+                  ease: "power3.out"
+              }, "-=1.0")
+              .to("#parallax-text", {
+                  opacity: 1,
+                  scale: 1,
+                  duration: 2,
+                  ease: "power2.out"
+              }, "-=1.8")
+              .to("#magnet-wrap", { 
+                  opacity: 1, 
+                  scale: 1, 
+                  filter: "blur(0px)",
+                  duration: 1.8,
+                  ease: "expo.out"
+              }, "-=1.4")
+              .to("#btn-reveal", { 
+                  opacity: 1, 
+                  y: 0, 
+                  duration: 1.5,
+                  ease: "power4.out"
+              }, "-=1.2")
+              .set("#intro-loader", { display: "none" });
+        });
+
+        // Interactive Tracking Logic
+        let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2, ballX = 0, ballY = 0;
+        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+        function animate() {
+            ballX += (mouseX - ballX) * 0.15;
+            ballY += (mouseY - ballY) * 0.15;
+            cursor.style.transform = `translate3d(${ballX - 3}px, ${ballY - 3}px, 0)`;
+
+            const xRel = (mouseX / window.innerWidth - 0.5);
+            const yRel = (mouseY / window.innerHeight - 0.5);
+
+            gsap.to(parallaxText, { x: xRel * -100, y: yRel * -40, duration: 2.5 });
+            gsap.to(heroImg, { x: xRel * 40, y: yRel * 40, duration: 3 });
+            gsap.to(parallaxMesh, { x: xRel * 15, y: yRel * 15, duration: 1.5 });
+
+            const rect = magnetWrap.getBoundingClientRect();
+            const xDist = mouseX - (rect.left + rect.width / 2);
+            const yDist = mouseY - (rect.top + rect.height / 2);
+
+            if (Math.sqrt(xDist**2 + yDist**2) < 350) {
+                gsap.to(magnetWrap, { x: xDist * 0.12, y: yDist * 0.12, duration: 0.5 });
+                gsap.to(cursor, { width: 50, height: 50, opacity: 0.2, duration: 0.3 });
+            } else {
+                gsap.to(magnetWrap, { x: 0, y: 0, duration: 1 });
+                gsap.to(cursor, { width: 6, height: 6, opacity: 1, duration: 0.3 });
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        mainBtn.addEventListener('mouseenter', () => gsap.to(cursor, { scale: 0, duration: 0.2 }));
+        mainBtn.addEventListener('mouseleave', () => gsap.to(cursor, { scale: 1, duration: 0.2 }));
+    </script>
+</body>
+</html>

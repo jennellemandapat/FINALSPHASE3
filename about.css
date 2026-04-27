@@ -1,0 +1,251 @@
+/* --- Root Variables --- */
+:root {
+    --text: #ffffff;
+    --muted: #ababab;
+    --accent: #e5e5e5;
+    --border: rgba(255, 255, 255, 0.05);
+    --sidebar-bg: rgba(9, 9, 9, 0.95);
+}
+
+/* --- Essential Resets --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    text-transform: uppercase; 
+}
+
+body {
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.6)),
+        url('https://www.transparenttextures.com/patterns/carbon-fibre-big.png'),
+        url('BACKG.jpg');
+    background-size: initial, initial, cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #000;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    cursor: crosshair;
+    overflow: hidden; 
+    font-size: 12px;
+    letter-spacing: -0.2px;
+}
+
+#page-transition {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 10000;
+    opacity: 1; 
+    pointer-events: all;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Sidebar Navigation --- */
+aside {
+    width: 300px; 
+    height: 100vh; 
+    position: fixed;
+    padding: 40px; 
+    border-right: 1px solid var(--border);
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between;
+    z-index: 200; 
+    background: var(--sidebar-bg); 
+    backdrop-filter: blur(20px);
+}
+
+.logo-container {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px; 
+    margin-bottom: 35px;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+
+.logo-img { max-width: 170px; height: auto; display: block; }
+
+nav ul { list-style: none; }
+nav li { margin-bottom: 16px; }
+nav a { 
+    color: var(--muted); 
+    text-decoration: none; 
+    font-size: 0.85rem; 
+    letter-spacing: 1px; 
+    font-weight: 300; 
+    transition: 0.3s;
+    display: inline-block; 
+    border-bottom: 1px solid transparent; 
+    padding-bottom: 3px;
+}
+nav a:hover, nav a.active { color: var(--text); border-bottom: 1px solid var(--text); }
+
+.aside-footer { 
+    font-size: 0.7rem; 
+    color: var(--muted); 
+    line-height: 1.6; 
+    border-top: 1px solid var(--border); 
+    padding-top: 20px;
+}
+
+/* --- Main Content Area --- */
+main { 
+    margin-left: 300px; 
+    width: calc(100% - 300px); 
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; 
+    z-index: 10; 
+    padding: 0 8%;
+}
+
+/* --- Background Watermark --- */
+.hero-title-wrap {
+    position: fixed; 
+    top: 50%; 
+    left: 60%; 
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 18vw; 
+    font-weight: 700; 
+    letter-spacing: -0.06em;
+    line-height: 0.7; 
+    mix-blend-mode: overlay;
+    color: #fff; 
+    opacity: 0.05;
+    white-space: nowrap;
+}
+
+.hero-title.outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    margin-top: -2vw;
+    opacity: 0.08;
+}
+
+/* --- Image Gallery Section --- */
+.gallery { width: 100%; max-width: 1300px; }
+
+.subject-container {
+    display: grid; 
+    grid-template-columns: 0.85fr 1.15fr; 
+    gap: 80px;
+    align-items: center;
+}
+
+/* --- THE NEW CINEMATIC IMAGE HOVER --- */
+.image-frame {
+    position: relative;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%);
+}
+
+.subject-image-box { 
+    background: #000; 
+    aspect-ratio: 4/5; 
+    overflow: hidden; 
+    border: 1px solid rgba(255,255,255,0.1); 
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    transition: border 0.8s ease, box-shadow 0.8s ease;
+}
+
+.subject-image-box img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    /* Start State: Muted, Dark, Pulled Back */
+    filter: contrast(1.1) saturate(0.4) brightness(0.7); 
+    transform: scale(1);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                filter 1.5s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+/* Hover Reveal */
+.subject-container:hover .subject-image-box {
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 60px 100px rgba(0,0,0,0.8);
+}
+
+.subject-container:hover .subject-image-box img { 
+    filter: contrast(1) saturate(1) brightness(1); 
+    transform: scale(1.08); /* Slow Zoom */
+}
+
+/* Frame Corner Accent */
+.subject-image-box::before {
+    content: ''; position: absolute; top: 15px; left: 15px; width: 30px; height: 30px;
+    border-top: 1px solid #fff; border-left: 1px solid #fff; z-index: 5; 
+    opacity: 0.3;
+    transition: all 0.8s ease;
+}
+
+.subject-container:hover .subject-image-box::before {
+    top: 25px; left: 25px; opacity: 1;
+}
+
+/* --- Typography & Stats --- */
+.subject-info { padding-bottom: 20px; }
+
+.subject-tag { 
+    font-size: 0.65rem; color: var(--accent); margin-bottom: 12px; 
+    letter-spacing: 5px; display: flex; align-items: center; font-weight: 700; 
+}
+.subject-tag::before { content: ""; width: 25px; height: 1px; background: var(--accent); margin-right: 15px; }
+
+h2.subject-heading {
+    font-size: clamp(4rem, 8vw, 7.5rem); 
+    font-weight: 700; 
+    letter-spacing: -6px; 
+    line-height: 0.8;
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+.subject-body { 
+    color: #ddd; 
+    max-width: 440px; 
+    line-height: 1.8; 
+    font-size: 1.1rem; 
+    margin-bottom: 50px;
+    text-transform: none;
+    letter-spacing: 0.2px;
+    font-weight: 300;
+}
+
+.subject-stats {
+    display: grid; 
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border); 
+    padding-top: 35px;
+    gap: 30px;
+}
+
+.stat-item span { display: block; font-size: 10px; color: #555; margin-bottom: 8px; letter-spacing: 1px; }
+.stat-item p { font-size: 13px; color: var(--text); letter-spacing: 1px; font-weight: 400; }
+
+/* --- Responsiveness --- */
+@media (max-width: 1024px) {
+    body { overflow-y: auto; height: auto; }
+    aside { width: 100%; height: auto; position: relative; padding: 30px 20px;}
+    main { margin-left: 0; width: 100%; height: auto; padding: 60px 0; }
+    .subject-container { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+    h2.subject-heading { font-size: 5rem; }
+    .hero-title-wrap { display: none; }
+}

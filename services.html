@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>222JEN | SERVICES</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text: #ffffff;
+            --muted: #ababab;
+            --accent: #e5e5e5;
+            --border: rgba(255, 255, 255, 0.08);
+            --sidebar-bg: rgba(9, 9, 9, 0.95);
+            cursor: crosshair;
+        }
+
+        /* --- SHARED PAGE TRANSITION --- */
+        #page-transition {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            opacity: 1; pointer-events: all;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- GLOBAL & BACKGROUND --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; text-transform: uppercase; }
+        
+        body {
+            background-image: linear-gradient(rgba(0,0,0,0.92), rgba(0,0,0,0.75)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre-big.png'), url('BACKG.jpg');
+            background-size: initial, initial, cover; background-position: center;
+            background-attachment: fixed; background-color: #000; color: var(--text);
+            font-family: 'Space Grotesk', sans-serif; 
+            overflow: hidden; 
+            width: 100vw; height: 100vh;
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            width: 300px; height: 100vh; position: fixed; left: 0; top: 0;
+            padding: 40px 40px 60px 40px; border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; justify-content: space-between;
+            z-index: 200; background: var(--sidebar-bg); backdrop-filter: blur(20px);
+        }
+        .logo-container { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 35px; display: flex; justify-content: center; align-items: center; }
+        .logo-img { max-width: 170px; height: auto; display: block; }
+        nav ul { list-style: none; }
+        nav li { margin-bottom: 16px; }
+        nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--text); border-bottom: 1px solid var(--text); }
+        .aside-footer { font-size: 0.7rem; color: #444; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 20px; }
+
+        /* --- MAIN TRACK --- */
+        main { 
+            position: absolute; left: 300px; top: 0;
+            width: calc(100% - 300px); height: 100vh; 
+            display: flex; overflow: hidden;
+        }
+
+        .section-wrapper {
+            min-width: 100%; height: 100vh;
+            display: grid; grid-template-columns: 1fr 1fr;
+            padding: 0 5%; align-items: center; flex-shrink: 0;
+        }
+
+        /* Special centering for the intro section since it has no image */
+        .intro-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- CONTENT STYLING --- */
+        .content-box { padding-left: 40px; }
+        .unit-tag { font-size: 10px; color: var(--muted); letter-spacing: 5px; margin-bottom: 15px; display: block; opacity: 0.4; }
+        .main-heading { font-size: 6vw; font-weight: 700; letter-spacing: -4px; line-height: 0.85; margin-bottom: 30px; }
+        
+        .desc-card {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+            padding: 40px; max-width: 450px; backdrop-filter: blur(10px);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), background 0.8s ease;
+        }
+
+        .section-wrapper:hover .desc-card {
+            transform: translateX(15px);
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .desc-text { color: var(--muted); text-transform: none; line-height: 1.6; margin-bottom: 25px; font-size: 0.9rem; }
+
+        .btn-action {
+            background: #fff; color: #000; border: 1px solid #fff;
+            padding: 15px 45px; font-size: 10px; font-weight: 700;
+            letter-spacing: 3px; cursor: pointer; transition: 0.4s;
+        }
+        .btn-action:hover { background: transparent; color: #fff; }
+
+        /* --- MODAL STYLING --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 1000; display: none; align-items: center; justify-content: center;
+            backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.4s ease;
+        }
+        .modal-card {
+            background: #090909; border: 1px solid var(--border);
+            padding: 50px; width: 100%; max-width: 500px; position: relative;
+        }
+        .modal-card h3 { font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 30px; }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-size: 9px; color: var(--muted); margin-bottom: 8px; letter-spacing: 2px; }
+        .form-group input, .form-group textarea {
+            width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+            padding: 15px; color: #fff; font-family: inherit; font-size: 0.9rem; outline: none;
+        }
+        .form-group input:focus { border-color: rgba(255,255,255,0.3); }
+        .close-modal { position: absolute; top: 20px; right: 20px; color: var(--muted); cursor: pointer; font-size: 12px; }
+
+        /* --- NOTIFICATION --- */
+        #notification {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #fff; color: #000; padding: 40px; z-index: 2000;
+            text-align: center; display: none; width: 350px;
+        }
+        #notification p { margin-bottom: 20px; font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+
+        /* --- VISUAL BOX --- */
+        .visual-box { height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; }
+        
+        .image-container-full {
+            width: 90%; height: 75vh;
+            border: 1px solid var(--border);
+            overflow: hidden; 
+            background: #000; 
+            position: relative;
+            transition: border 0.6s ease, box-shadow 0.6s ease;
+        }
+        
+        .image-container-full img {
+            display: block; width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(1) brightness(0.5);
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(1.1);
+        }
+
+        .section-wrapper:hover .image-container-full {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .section-wrapper:hover .image-container-full img {
+            filter: grayscale(0) brightness(1);
+            transform: scale(1.2);
+        }
+
+        .scroll-hint { position: fixed; bottom: 40px; right: 40px; font-size: 9px; letter-spacing: 4px; color: #444; z-index: 100; }
+    </style>
+</head>
+<body>
+
+    <div id="page-transition"></div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-card">
+            <span class="close-modal" id="close-btn">[ CLOSE ]</span>
+            <h3>SERVICE REQUEST</h3>
+            <form id="request-form">
+                <div class="form-group">
+                    <label>IDENTIFICATION / NAME</label>
+                    <input type="text" required placeholder="FULL NAME">
+                </div>
+                <div class="form-group">
+                    <label>CONTACT / EMAIL</label>
+                    <input type="email" required placeholder="EMAIL ADDRESS">
+                </div>
+                <div class="form-group">
+                    <label>SYSTEM SPECIFICATIONS</label>
+                    <textarea rows="3" placeholder="DESCRIBE YOUR REQUEST"></textarea>
+                </div>
+                <button type="submit" class="btn-action" style="width: 100%;">SUBMIT REQUEST</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification">
+        <p>SERVICE REQUEST SENT<br>PLEASE CHECK YOUR EMAIL</p>
+        <button class="btn-action" id="notif-ok" style="padding: 10px 30px;">OKAY</button>
+    </div>
+
+    <aside>
+        <div>
+            <div class="logo-container">
+                <img src="logo png.png" alt="Logo" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="shop.html" class="nav-link">Collection</a></li>
+                    <li><a href="ABOUT.HTML" class="nav-link">ABOUT US</a></li>
+                    <li><a href="services.html" class="nav-link active">SERVICES</a></li>
+                    <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="aside-footer">
+            INSTAGRAM: @222JEN<br>
+            ID NO: 20235108<br><br><br>
+            @222JEN <span>/</span> 2026<br>
+            MANDAPAT, JENNELLE DUANE K.
+        </div>
+    </aside>
+
+    <div class="scroll-hint">MOUSE WHEEL TO BROWSE</div>
+
+    <main id="main-scroll">
+        <section class="section-wrapper intro-section">
+             <div class="content-box" style="padding-left: 0;">
+                <span class="unit-tag">MOUSE WHEEL TO BROWSE</span>
+                <h2 class="main-heading">222JEN<br>SERVICES</h2>
+            </div>
+        </section>
+
+        <section class="section-wrapper">
+            <div class="content-box">
+                <span class="unit-tag">ARCHIVE_SYSTEM / 01</span>
+                <h2 class="main-heading">CUSTOMIZE<br>GARMENTS</h2>
+                <div class="desc-card">
+                    <p class="desc-text">Our signature. We build custom patches and badges that tell your story. Whether it's complex embroidery or raw canvas screens, we integrate them seamlessly onto sleeves, chests, and backs.</p>
+                    <button class="btn-action open-modal">REQUEST ACCESS</button>
+                </div>
+            </div>
+            <div class="visual-box">
+                <div class="image-container-full"><img src="CUSTOM.png" alt="P1" class="parallax-img"></div>
+            </div>
+        </section>
+
+        <section class="section-wrapper">
+            <div class="content-box">
+                <span class="unit-tag">ARCHIVE_SYSTEM / 02</span>
+                <h2 class="main-heading">TAILORING<br></h2>
+                <div class="desc-card">
+                    <p class="desc-text">This is where the magic happens. We specialize in distressing, enzyme washes, and custom dyeing. We treat every piece like a chemical experiment to achieve that perfect vintage fade or weathered patina.</p>
+                    <button class="btn-action open-modal">REQUEST ACCESS</button>
+                </div>
+            </div>
+            <div class="visual-box">
+                <div class="image-container-full"><img src="TAYLOR.png" alt="P2" class="parallax-img"></div>
+            </div>
+        </section>
+
+        <section class="section-wrapper">
+            <div class="content-box">
+                <span class="unit-tag">ARCHIVE_SYSTEM / 03</span>
+                <h2 class="main-heading">LAUNDRY &<br>WASH</h2>
+                <div class="desc-card">
+                    <p class="desc-text">Most laundry services kill your clothes. We revive them. At 222JEN Laundry, we understand that high-spec fabrics, custom embroidery, and raw edge deconstructions require more than just a standard wash cycle.</p>
+                    <button class="btn-action open-modal">REQUEST ACCESS</button>
+                </div>
+            </div>
+            <div class="visual-box">
+                <div class="image-container-full"><img src="WASH.png" alt="P3" class="parallax-img"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const overlay = document.getElementById('page-transition');
+        const modal = document.getElementById('modal');
+        const notification = document.getElementById('notification');
+
+        window.addEventListener('load', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 800);
+            gsap.from(".content-box", { duration: 1.5, opacity: 0, x: -50, ease: "power4.out", stagger: 0.2 });
+            gsap.from(".image-container-full", { duration: 1.8, opacity: 0, scale: 0.9, ease: "power4.out", delay: 0.2 });
+        });
+
+        document.querySelectorAll('.open-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                setTimeout(() => modal.style.opacity = '1', 10);
+            });
+        });
+
+        document.getElementById('close-btn').addEventListener('click', closeModal);
+        
+        function closeModal() {
+            modal.style.opacity = '0';
+            setTimeout(() => modal.style.display = 'none', 400);
+        }
+
+        document.getElementById('request-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal();
+            setTimeout(() => {
+                notification.style.display = 'block';
+                gsap.from("#notification", { scale: 0.8, opacity: 0, duration: 0.5, ease: "back.out" });
+            }, 500);
+        });
+
+        document.getElementById('notif-ok').addEventListener('click', () => {
+            notification.style.display = 'none';
+            document.getElementById('request-form').reset();
+        });
+
+        const scrollMain = document.getElementById('main-scroll');
+        let targetX = 0;
+        let currentX = 0;
+        const ease = 0.075;
+
+        window.addEventListener('wheel', (e) => {
+            targetX += e.deltaY * 1.5;
+            const maxScroll = scrollMain.scrollWidth - scrollMain.clientWidth;
+            targetX = Math.max(0, Math.min(targetX, maxScroll));
+        }, { passive: true });
+
+        let isHovering = false;
+        document.querySelectorAll('.section-wrapper').forEach(section => {
+            section.addEventListener('mouseenter', () => isHovering = true);
+            section.addEventListener('mouseleave', () => isHovering = false);
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isHovering) return; 
+            const x = (window.innerWidth / 2 - e.pageX) / 45;
+            const y = (window.innerHeight / 2 - e.pageY) / 45;
+            gsap.to(".parallax-img", { x: x, y: y, duration: 3, ease: "power2.out" });
+        });
+
+        function update() {
+            currentX += (targetX - currentX) * ease;
+            scrollMain.scrollLeft = currentX;
+            requestAnimationFrame(update);
+        }
+        update();
+    </script>
+</body>
+</html>

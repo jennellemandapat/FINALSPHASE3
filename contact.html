@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>222JEN | CONTACT</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text: #ffffff;
+            --muted: #ababab;
+            --accent: #e5e5e5;
+            --border: rgba(255, 255, 255, 0.1);
+            --sidebar-bg: rgba(9, 9, 9, 0.95);
+            cursor: crosshair;
+        }
+
+        #page-transition {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            opacity: 1; pointer-events: all;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- LUXURY NOTIFICATION --- */
+        #notification {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: #fff; color: #000; padding: 20px 40px;
+            font-size: 11px; font-weight: 700; letter-spacing: 4px;
+            z-index: 99999; transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid #fff;
+        }
+        #notification.show { top: 40px; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; text-transform: uppercase; }
+        
+        body {
+            background-image: linear-gradient(rgba(0,0,0,0.95), rgba(0,0,0,0.85)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre-big.png'), url('BACKG.jpg');
+            background-size: initial, initial, cover; background-position: center;
+            background-attachment: fixed; background-color: #000; color: var(--text);
+            font-family: 'Space Grotesk', sans-serif; 
+            overflow: hidden; width: 100vw; height: 100vh;
+        }
+
+        /* --- SIDEBAR (UNTOUCHED) --- */
+        aside {
+            width: 300px; height: 100vh; position: fixed; left: 0; top: 0;
+            padding: 40px; border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; justify-content: space-between;
+            z-index: 200; background: var(--sidebar-bg); backdrop-filter: blur(20px);
+        }
+        .logo-container { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 35px; display: flex; justify-content: center; align-items: center; }
+        .logo-img { max-width: 170px; height: auto; display: block; }
+        nav ul { list-style: none; }
+        nav li { margin-bottom: 16px; }
+        nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--text); border-bottom: 1px solid var(--text); }
+        .aside-footer { font-size: 0.7rem; color: #444; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 20px; }
+
+        /* --- MAIN CONTENT --- */
+        main { 
+            position: absolute; left: 300px; top: 0;
+            width: calc(100% - 300px); height: 100vh; 
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 5%;
+        }
+
+        .terminal-grid {
+            display: grid; grid-template-columns: 1.2fr 0.8fr;
+            width: 100%; max-width: 1200px; gap: 80px;
+        }
+
+        /* RESTORED FONT WEIGHTS */
+        .main-heading { font-size: 5vw; font-weight: 700; letter-spacing: -3px; line-height: 0.9; margin-bottom: 40px; }
+
+        .contact-form { display: flex; flex-direction: column; gap: 25px; }
+        .input-wrapper { position: relative; border-bottom: 1px solid var(--border); padding: 15px 0; }
+        .input-wrapper label { position: absolute; top: -5px; left: 0; font-size: 9px; color: var(--muted); letter-spacing: 2px; }
+        
+        input, textarea {
+            width: 100%; background: transparent; border: none; outline: none;
+            color: #fff; font-family: 'Space Grotesk'; font-size: 1.1rem;
+            text-transform: none; padding-top: 10px; font-weight: 400;
+        }
+        textarea { height: 100px; resize: none; }
+
+        .btn-submit {
+            background: #fff; color: #000; border: 1px solid #fff;
+            padding: 20px; font-size: 10px; font-weight: 700;
+            letter-spacing: 4px; cursor: pointer; transition: all 0.5s ease;
+            margin-top: 20px; align-self: flex-start; width: 100%;
+        }
+        .btn-submit:hover { background: transparent; color: #fff; letter-spacing: 6px; }
+
+        /* --- LINKS SECTION --- */
+        .links-panel { border-left: 1px solid var(--border); padding-left: 60px; display: flex; flex-direction: column; justify-content: center; }
+        .link-item { margin-bottom: 45px; text-decoration: none; display: block; }
+        .link-label { font-size: 9px; color: var(--muted); letter-spacing: 3px; display: block; margin-bottom: 8px; }
+        .link-value { font-size: 1.4rem; font-weight: 400; color: #fff; transition: 0.3s; text-transform: none; }
+        .link-item:hover .link-value { color: var(--muted); transform: translateX(10px); }
+
+        .scroll-hint { position: fixed; bottom: 40px; right: 40px; font-size: 9px; letter-spacing: 4px; color: #444; }
+
+        
+    </style>
+</head>
+<body>
+
+    <div id="page-transition"></div>
+    <div id="notification">MESSAGE HAS BEEN SENT</div>
+
+    <aside>
+        <div>
+            <div class="logo-container">
+                <img src="logo png.png" alt="Logo" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="shop.html" class="nav-link">Collection</a></li>
+                    <li><a href="ABOUT.HTML" class="nav-link">ABOUT US</a></li>
+                    <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="aside-footer">
+            INSTAGRAM: @222JEN<br>
+            ID NO: 20235108<br><br>
+            @222JEN <span>/</span> 2026<br>
+            MANDAPAT, JENNELLE DUANE K.
+        </div>
+    </aside>
+
+    <div class="scroll-hint">SYSTEM_LINK // READY</div>
+
+    <main>
+        <div class="terminal-grid">
+            <div class="transmission-box">
+                <h2 class="main-heading">MESSAGE US</h2>
+                <form class="contact-form">
+                    <div class="input-wrapper">
+                        <label>YOUR NAME</label>
+                        <input type="text" placeholder="NAME / ALIAS" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>YOUR EMAIL</label>
+                        <input type="email" placeholder="YOUR@EMAIL.COM" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>YOUR MESSAGE</label>
+                        <textarea placeholder="ENTER YOUR MESSAGE..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">SEND MESSAGE</button>
+                </form>
+            </div>
+
+            <div class="links-panel">
+                <a href="https://instagram.com/twooojen?" class="link-item">
+                    <span class="link-label">INSTAGRAM</span>
+                    <span class="link-value">twooojen</span>
+                </a>
+                <a href="https://discord.com/users/melovemealot6424" class="link-item">
+                    <span class="link-label">DISCORD</span>
+                    <span class="link-value">melovemealot</span>
+                </a>
+                <a href="https://www.youtube.com/@jenofthesharingan" class="link-item">
+                    <span class="link-label">YOUTUBE ARCHIVE</span>
+                    <span class="link-value">jenofthesharingan</span>
+                </a>
+                <a href="https://tiktok.com/@twooojen?" class="link-item">
+                    <span class="link-label">TIKTOK</span>
+                    <span class="link-value">jenthebaptist</span>
+                </a>
+                <div class="link-item">
+                    <span class="link-label">EMAIL DIRECT</span>
+                    <span class="link-value">jennelle102816@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const overlay = document.getElementById('page-transition');
+        const notification = document.getElementById('notification');
+
+        window.addEventListener('load', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 800);
+            gsap.from(".main-heading", { duration: 1.2, opacity: 0, y: 30, ease: "power4.out" });
+            gsap.from(".input-wrapper", { duration: 1, opacity: 0, x: -20, stagger: 0.1, delay: 0.4 });
+            gsap.from(".link-item", { duration: 1, opacity: 0, x: 20, stagger: 0.1, delay: 0.6 });
+        });
+
+        // PREVENT "CYBER" LOADING, USE EXPENSIVE NOTIF
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const button = contactForm.querySelector('.btn-submit');
+            
+            button.disabled = true;
+            button.innerText = "SENDING...";
+
+            setTimeout(() => {
+                // Show Notif
+                notification.classList.add('show');
+                
+                // UI Reset
+                button.innerText = "SENT";
+                button.style.background = "transparent";
+                button.style.color = "#fff";
+                contactForm.reset();
+
+                // Hide and Reset
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        button.disabled = false;
+                        button.innerText = "SEND MESSAGE";
+                        button.style.background = "#fff";
+                        button.style.color = "#000";
+                    }, 1000);
+                }, 3000);
+            }, 1000);
+        });
+
+        // Navigation (Untouched)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                if (target && target !== '#' && target.includes('.html')) {
+                    e.preventDefault();
+                    overlay.style.pointerEvents = 'all';
+                    overlay.style.opacity = '1';
+                    setTimeout(() => { window.location.href = target; }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
